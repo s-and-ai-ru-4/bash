@@ -1,0 +1,4 @@
+$ python3 bin/generate_tests grep
+exit code: 0
+$ git diff --exit-code -I '^# generated on' exercises/practice/grep/grep.bats
+exit code: 0

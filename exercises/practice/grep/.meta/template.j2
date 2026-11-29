@@ -1,0 +1,63 @@
+{{ header }}
+
+setup() {
+    cat > iliad.txt << END_ILIAD
+Achilles sing, O Goddess! Peleus' son;
+His wrath pernicious, who ten thousand woes
+Caused to Achaia's host, sent many a soul
+Illustrious into Ades premature,
+And Heroes gave (so stood the will of Jove)
+To dogs and to all ravening fowls a prey,
+When fierce dispute had separated once
+The noble Chief Achilles from the son
+Of Atreus, Agamemnon, King of men.
+END_ILIAD
+    cat > midsummer-night.txt << END_MIDSUMMER
+I do entreat your grace to pardon me.
+I know not by what power I am made bold,
+Nor how it may concern my modesty,
+In such a presence here to plead my thoughts;
+But I beseech your grace that I may know
+The worst that may befall me in this case,
+If I refuse to wed Demetrius.
+END_MIDSUMMER
+    cat > paradise-lost.txt << END_PARADISE
+Of Mans First Disobedience, and the Fruit
+Of that Forbidden Tree, whose mortal tast
+Brought Death into the World, and all our woe,
+With loss of Eden, till one greater Man
+Restore us, and regain the blissful Seat,
+Sing Heav'nly Muse, that on the secret top
+Of Oreb, or of Sinai, didst inspire
+That Shepherd, who first taught the chosen Seed
+END_PARADISE
+}
+
+teardown() {
+    rm iliad.txt midsummer-night.txt paradise-lost.txt
+}
+
+# Test grepping a single file
+{% for case in cases %}
+{%- set func_name = case.test_name | replace("test_grepping_a_single_file_", "") | replace("test_grepping_multiple_files_at_once_", "") -%}
+{#- tests.toml and grep.bats use "one match" for this UUID while canonical-data has "several matches". -#}
+{%- if case.uuid == "aeee1ef3-93c7-4cd5-af10-876f8c9ccc73" -%}
+    {%- set func_name = "multiple_files_one_match_print_file_names_flag" -%}
+{%- endif -%}
+{%- set flags = ["-n", "-l", "-i", "-x"] if case.uuid == "9c4f7f9a-a555-4e32-bb06-4b8f8869b2cb" else case.input.flags %}
+{% if case.uuid == "0a483b66-315b-45f5-bc85-3ce353a22539" %}
+{% endif -%}
+{% if case.uuid == "ba496a23-6149-41c6-a027-28064ed533e5" %}# Multiple files
+            
+{% endif -%}
+test_{{ func_name }}() { # @test
+    {% if loop.first %}#{% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    expected="{{ case.expected | join("\n") }}"
+    pattern="{{ case.input.pattern }}"
+    flags=({{ flags | join(" ") }}){% if case.uuid in ("0a483b66-315b-45f5-bc85-3ce353a22539", "3d2ca86a-edd7-494c-8938-8eeed1c61cfa", "1f52001f-f224-4521-9456-11120cad4432") %}        {% endif %}
+    files=({{ case.input.files | join(" ") }})
+    run bash {{ solution }} "${flags[@]}" "$pattern" "${files[@]}"
+    assert_success
+    assert_output "$expected"
+}
+{% endfor %}

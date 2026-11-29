@@ -1,0 +1,13 @@
+diff --git a/exercises/practice/grep/grep.bats b/exercises/practice/grep/grep.bats
+index a67a739..6722756 100644
+--- a/exercises/practice/grep/grep.bats
++++ b/exercises/practice/grep/grep.bats
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env bats
+ load bats-extra
+ 
+-# local version: 1.2.0.0
++# generated on 2026-11-29T13:31:49+00:00
+ 
+ setup() {
+     cat > iliad.txt << END_ILIAD
