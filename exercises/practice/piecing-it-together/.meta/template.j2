@@ -1,0 +1,20 @@
+{{ header }}
+{% for case in cases %}
+{{ case.test_function_start }}
+    {% if loop.first %}# {% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }}{% for k, v in case.input.items() %} "{{ k }}={{ v }}"{% endfor %}
+{%- if case.expect_error %}
+    assert_failure
+    assert_output --partial "{{ case.expected.error }}"
+{%- else %}
+    assert_success
+    assert_line --index 0 "pieces: {{ case.expected.pieces }}"
+    assert_line --index 1 "border: {{ case.expected.border }}"
+    assert_line --index 2 "inside: {{ case.expected.inside }}"
+    assert_line --index 3 "rows: {{ case.expected.rows }}"
+    assert_line --index 4 "columns: {{ case.expected.columns }}"
+    assert_line --index 5 "aspectRatio: {{ case.expected.aspectRatio }}"
+    assert_line --index 6 "format: {{ case.expected.format }}"
+{%- endif %}
+}
+{% endfor %}

@@ -674,10 +674,10 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 4,
+        "status": "wip",
         "topics": [
           "dates"
-        ],
-        "status": "wip"
+        ]
       },
       {
         "slug": "binary-search",
@@ -1275,6 +1275,21 @@
         "topics": [
           "associative_arrays",
           "control_flow_conditionals"
+        ]
+      },
+      {
+        "slug": "piecing-it-together",
+        "name": "Piecing It Together",
+        "uuid": "0a143773-88f4-4a7b-98dd-9809844692c6",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5,
+        "topics": [
+          "conditionals",
+          "floating_point_numbers",
+          "integers",
+          "math",
+          "parsing"
         ]
       }
     ],
