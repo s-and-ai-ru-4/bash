@@ -431,6 +431,14 @@
         "difficulty": 3
       },
       {
+        "slug": "etl",
+        "name": "ETL",
+        "uuid": "14d14d70-4070-45dc-9d0e-d40236999666",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
         "slug": "isogram",
         "name": "Isogram",
         "uuid": "196a2941-0fdd-41f1-8d2b-0568930e2400",
@@ -1289,7 +1297,6 @@
       "custom-set",
       "dominoes",
       "dot-dsl",
-      "etl",
       "flatten-array",
       "go-counting",
       "grade-school",
