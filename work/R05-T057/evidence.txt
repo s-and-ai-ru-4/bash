@@ -1,0 +1,34 @@
+=== configlet lint ===
+The lint command is under development.
+To check your track using the latest linting rules,
+please regularly update configlet and re-run this command.
+
+Basic linting finished successfully:
+- config.json exists and is valid JSON
+- config.json has these valid fields:
+    language, slug, active, blurb, version, status, online_editor, key_features, tags
+- Every concept has the required .md files
+- Every concept has a valid links.json file
+- Every concept has a valid .meta/config.json file
+- Every concept exercise has the required .md files
+- Every concept exercise has a valid .meta/config.json file
+- Every practice exercise has the required .md files
+- Every practice exercise has a valid .meta/config.json file
+- Every approach and article is valid
+- Required track docs are present
+- Required shared exercise docs are present
+=== markdownlint ===
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Finding: exercises/practice/acronym/.docs/instructions.append.md
+Linting: 1 file
+Summary: 0 issues in 0 files
+=== hint verification outputs ===
+=== Hint 1: Quoting vs Unquoted ===
+Unquoted: Two acronym.bats acronym.sh bats-extra.bash Words
+Quoted: Two * Words
+=== Hint 2: set -f (noglob) ===
+[Two] [*] [Words] 
+=== Hint 3: IFS and read -ra ===
+count=4 first=First
+=== Hint 4: Parameter Expansion ===
+HalleysComet
