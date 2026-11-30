@@ -1,0 +1,8 @@
+1..7
+ok 1 test_triplets_whose_sum_is_12 in 15ms
+ok 2 test_triplets_whose_sum_is_108 in 16ms
+ok 3 test_triplets_whose_sum_is_1000 in 16ms
+ok 4 test_no_matching_triplets_for_1001 in 16ms
+ok 5 test_returns_all_matching_triplets in 17ms
+ok 6 test_several_matching_triplets in 15ms
+ok 7 test_triplets_for_large_number in 17ms

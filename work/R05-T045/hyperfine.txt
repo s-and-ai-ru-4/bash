@@ -1,0 +1,15 @@
+Benchmark 1: bash exercises/practice/pythagorean-triplet/.meta/example.sh 1000 (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    2.065 s   ±   0.041 s      2.018 s   …   2.145 s
+  Memory         2.3 MiB ±     0.0 MiB      2.2 MiB …     2.3 MiB
+ 
+Benchmark 2: bash work/R05-T045/fast.sh 1000 (336 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    0.002 s   ±   0.000 s      0.002 s   …   0.009 s            -99.9%  (888.3x faster)
+  Memory         2.3 MiB ±     0.0 MiB      2.3 MiB …     2.4 MiB           +2.1%
+ 
+Benchmark 1: bash work/R05-T045/fast.sh 30000 (672 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      3.9 ms  ±     0.3 ms       3.3 ms  …     7.9 ms
+  Memory         2.3 MiB ±     0.0 MiB      2.3 MiB …     2.4 MiB
+ 
