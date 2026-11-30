@@ -1,0 +1,8 @@
+brackets=$(printf '%s' "$1" | tr -cd '()[]{}')
+while [[ "$brackets" != "$prev" ]]; do
+    prev="$brackets"
+    brackets="${brackets//\(\)/}"
+    brackets="${brackets//\[\]/}"
+    brackets="${brackets//\{\}/}"
+done
+[[ -z "$brackets" ]] && echo true || echo false

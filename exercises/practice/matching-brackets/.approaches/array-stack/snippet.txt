@@ -1,0 +1,8 @@
+case "$char" in
+    '(') stack+=(')') ;; '[') stack+=(']') ;; '{') stack+=('}') ;;
+    ')' | ']' | '}')
+        len=${#stack[@]}
+        ((len > 0)) && [[ "${stack[len - 1]}" == "$char" ]] || { echo false; exit 0; }
+        unset 'stack[len - 1]'
+        ;;
+esac

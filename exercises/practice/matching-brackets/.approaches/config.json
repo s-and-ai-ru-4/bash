@@ -1,0 +1,19 @@
+{
+  "introduction": { "authors": ["anuj-0805"] },
+  "approaches": [
+    {
+      "uuid": "f6d9df03-f0fa-4466-bf31-283d76fae676",
+      "slug": "array-stack",
+      "title": "Using an indexed array as a stack",
+      "blurb": "Push opening brackets onto an array and pop them when matching closing brackets appear.",
+      "authors": ["anuj-0805"]
+    },
+    {
+      "uuid": "8900effa-2f19-4f68-8b6b-8c08dd7316be",
+      "slug": "repeated-pair-removal",
+      "title": "Repeated pair removal with parameter expansion",
+      "blurb": "Strip non-bracket characters and repeatedly remove adjacent valid bracket pairs.",
+      "authors": ["anuj-0805"]
+    }
+  ]
+}

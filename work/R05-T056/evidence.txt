@@ -1,0 +1,73 @@
+=== TEST 1: array-stack ===
+1..20
+ok 1 test_paired_square_brackets
+ok 2 test_empty_string
+ok 3 test_unpaired_brackets
+ok 4 test_wrong_ordered_brackets
+ok 5 test_wrong_closing_bracket
+ok 6 test_paired_with_whitespace
+ok 7 test_partially_paired_brackets
+ok 8 test_simple_nested_brackets
+ok 9 test_several_paired_brackets
+ok 10 test_paired_and_nested_brackets
+ok 11 test_unopened_closing_brackets
+ok 12 test_unpaired_and_nested_brackets
+ok 13 test_paired_and_wrong_nested_brackets
+ok 14 test_paired_and_wrong_nested_brackets_but_innermost_are_correct
+ok 15 test_paired_and_incomplete_brackets
+ok 16 test_too_many_closing_brackets
+ok 17 test_early_unexpected_brackets
+ok 18 test_early_mismatched_brackets
+ok 19 test_math_expression
+ok 20 test_complex_latex_expression
+=== TEST 2: repeated-pair-removal ===
+1..20
+ok 1 test_paired_square_brackets
+ok 2 test_empty_string
+ok 3 test_unpaired_brackets
+ok 4 test_wrong_ordered_brackets
+ok 5 test_wrong_closing_bracket
+ok 6 test_paired_with_whitespace
+ok 7 test_partially_paired_brackets
+ok 8 test_simple_nested_brackets
+ok 9 test_several_paired_brackets
+ok 10 test_paired_and_nested_brackets
+ok 11 test_unopened_closing_brackets
+ok 12 test_unpaired_and_nested_brackets
+ok 13 test_paired_and_wrong_nested_brackets
+ok 14 test_paired_and_wrong_nested_brackets_but_innermost_are_correct
+ok 15 test_paired_and_incomplete_brackets
+ok 16 test_too_many_closing_brackets
+ok 17 test_early_unexpected_brackets
+ok 18 test_early_mismatched_brackets
+ok 19 test_math_expression
+ok 20 test_complex_latex_expression
+=== CONFIGLET LINT ===
+The lint command is under development.
+To check your track using the latest linting rules,
+please regularly update configlet and re-run this command.
+
+The file is 10 lines long, but it must be at most 8 lines long:
+/Users/anujbalwant/Desktop/bash/exercises/practice/matching-brackets/.approaches/array-stack/snippet.txt
+
+Configlet detected at least one problem.
+For more information on resolving the problems, please see the documentation:
+https://exercism.org/docs/building/configlet/lint
+The lint command is under development.
+To check your track using the latest linting rules,
+please regularly update configlet and re-run this command.
+
+Basic linting finished successfully:
+- config.json exists and is valid JSON
+- config.json has these valid fields:
+    language, slug, active, blurb, version, status, online_editor, key_features, tags
+- Every concept has the required .md files
+- Every concept has a valid links.json file
+- Every concept has a valid .meta/config.json file
+- Every concept exercise has the required .md files
+- Every concept exercise has a valid .meta/config.json file
+- Every practice exercise has the required .md files
+- Every practice exercise has a valid .meta/config.json file
+- Every approach and article is valid
+- Required track docs are present
+- Required shared exercise docs are present
