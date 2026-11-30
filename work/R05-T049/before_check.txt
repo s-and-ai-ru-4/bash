@@ -1,0 +1,2 @@
+usage: generate_tests [-h] [--pull] [exercises ...]
+generate_tests: error: unrecognized arguments: --check

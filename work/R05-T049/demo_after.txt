@@ -1,0 +1,14 @@
+=== 1. Up-to-date check (expect exit 0, no output) ===
+exit=0
+=== 2. Modify .bats and run --check (expect file path printed, exit 1, file untouched) ===
+exercises/practice/run-length-encoding/run_length_encoding.bats
+exit=1
+
+# intentional drift
+=== 3. Regenerate without --check and re-run --check (expect exit 0) ===
+exit=0
+=== 4. Repo-wide --check across all templated exercises ===
+exercises/practice/bowling/bowling.bats
+exercises/practice/line-up/line_up.bats
+exercises/practice/swift-scheduling/swift_scheduling.bats
+exit=0

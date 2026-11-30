@@ -63,7 +63,7 @@ def update_test_case(case: dict, groups: list[str]) -> None:
         case["expect_error_msg"] = case["expected"]["error"]
 
     if len(case.get("input", {}).values()) == 1:
-        case["given"] = list(case["input"].values())[0]
+        case["given"] = next(iter(case["input"].values()))
 
     translation = str.maketrans({i: "_" for i in string.punctuation + " "})
     test_name = " ".join(case["descriptions"])
@@ -150,9 +150,8 @@ def jinja_env(exercise: pathlib.Path) -> jinja2.Environment:
     return env
 
 
-def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
-    """Generate and write test file for a given spec and exercise."""
-    config = json.loads((exercise / ".meta/config.json").read_text())
+def generate(specs: pathlib.Path, exercise: pathlib.Path, check: bool = False) -> bool:
+    """Generate and write (or check) test file for a given spec and exercise."""
     timestamp = datetime.datetime.now(tz=datetime.UTC).replace(microsecond=0).isoformat()
     header = textwrap.dedent(f"""\
         #!/usr/bin/env bats
@@ -178,13 +177,18 @@ def generate(specs: pathlib.Path, exercise: pathlib.Path) -> None:
     # Check for changes or the lack thereof.
     test_file = exercise / json.loads((exercise / ".meta/config.json").read_text())["files"]["test"][0]
     if test_file.exists():
-        old_content = [i for i in test_file.read_text().strip().splitlines() if "generated on" not in i]
+        old_content = [i for i in test_file.read_text().splitlines() if "generated on" not in i]
         new_content = [i for i in out.splitlines() if "generated on" not in i]
         if old_content == new_content:
-            return
+            return True
+
+    if check:
+        print(test_file)
+        return False
 
     # Write the test file.
     test_file.write_text(out + "\n")
+    return True
 
 
 def argparser() -> argparse.ArgumentParser:
@@ -192,18 +196,22 @@ def argparser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--pull",
         action="store_true",
-        dest="pull",
-        help="Run `git pull` on the problem specs repo",
+        help="run `git pull` on the problem-specs repo",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="check if generated test files are up to date without writing",
     )
     parser.add_argument(
         "exercises",
         nargs="*",
-        help="exercises to generate tests; if none supplied, generate all"
+        help="exercises to generate tests; if none supplied, generate all",
     )
     return parser
 
 
-def main():
+def main() -> int:
     """Main entrypoint."""
     specs = problem_spec_dir()
     args = argparser().parse_args()
@@ -212,29 +220,29 @@ def main():
     exercises = args.exercises
     # Generate all exercises with templates if none are specified as args.
     if not exercises:
-        exercises = sorted(
-            {
-                i.parent.parent
-                for i in pathlib.Path("exercises/practice").glob("*/.meta/template.j2")
-            }
-        )
+        exercises = [
+            i.parent.parent
+            for i in pathlib.Path("exercises/practice").glob("*/.meta/template.j2")
+        ]
     else:
         # Turn strings to paths and make them relative to the practice exercises.
-        out = []
+        ret = []
         practice = pathlib.Path("exercises/practice")
         for exercise in exercises:
             path = pathlib.Path(exercise)
             if not path.is_relative_to(practice):
                 path = practice / path
-            out.append(path)
-        exercises = out
+            ret.append(path)
+        exercises = ret
 
-    for exercise in exercises:
-        exercise_path = pathlib.Path(exercise)
-        if not exercise_path.exists():
-            raise ValueError(f"Exercise {exercise_path} does not exist")
-        generate(specs, exercise_path)
+    ok = True
+    for exercise in sorted(exercises):
+        if not exercise.exists():
+            raise ValueError(f"Exercise {exercise} does not exist")
+        if not generate(specs, exercise, check=args.check):
+            ok = False
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
