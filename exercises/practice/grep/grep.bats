@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# local version: 1.2.0.0
+# generated on 2026-11-30T16:30:28+00:00
 
 setup() {
     cat > iliad.txt << END_ILIAD
@@ -43,7 +43,7 @@ teardown() {
 # Test grepping a single file
 
 test_one_file_one_match_no_flags() { # @test
-    #[[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     expected="Of Atreus, Agamemnon, King of men."
     pattern="Agamemnon"
     flags=()
@@ -134,12 +134,11 @@ test_one_file_several_matches_print_line_numbers_flag() { # @test
     assert_output "$expected"
 }
 
-
 test_one_file_several_matches_match_entire_lines_flag() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     expected=""
     pattern="may"
-    flags=(-x)        
+    flags=(-x)
     files=(midsummer-night.txt)
     run bash grep.sh "${flags[@]}" "$pattern" "${files[@]}"
     assert_success
@@ -151,7 +150,7 @@ test_one_file_several_matches_case_insensitive_flag() { # @test
     expected="Achilles sing, O Goddess! Peleus' son;
 The noble Chief Achilles from the son"
     pattern="ACHILLES"
-    flags=(-i)        
+    flags=(-i)
     files=(iliad.txt)
     run bash grep.sh "${flags[@]}" "$pattern" "${files[@]}"
     assert_success
@@ -166,7 +165,7 @@ Restore us, and regain the blissful Seat,
 Sing Heav'nly Muse, that on the secret top
 That Shepherd, who first taught the chosen Seed"
     pattern="Of"
-    flags=(-v)        
+    flags=(-v)
     files=(paradise-lost.txt)
     run bash grep.sh "${flags[@]}" "$pattern" "${files[@]}"
     assert_success
@@ -214,7 +213,7 @@ Of Atreus, Agamemnon, King of men."
 }
 
 # Multiple files
-            
+
 test_multiple_files_one_match_no_flags() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     expected="iliad.txt:Of Atreus, Agamemnon, King of men."
@@ -253,7 +252,7 @@ paradise-lost.txt:6:Sing Heav'nly Muse, that on the secret top"
     assert_output "$expected"
 }
 
-test_multiple_files_one_match_print_file_names_flag() { # @test
+test_multiple_files_several_matches_print_file_names_flag() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     expected="iliad.txt
 paradise-lost.txt"
@@ -324,7 +323,7 @@ test_multiple_files_no_matches_various_flags() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     expected=""
     pattern="Frodo"
-    flags=(-n -l -i -x)
+    flags=(-n -l -x -i)
     files=(iliad.txt midsummer-night.txt paradise-lost.txt)
     run bash grep.sh "${flags[@]}" "$pattern" "${files[@]}"
     assert_success
