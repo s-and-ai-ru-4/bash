@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+dups=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr -cd '[:lower:]' | fold -w 1 | sort | uniq -d)
+if [[ -n "${dups}" ]]; then
+    echo "false"
+else
+    echo "true"
+fi

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+letters="${1,,}"; letters="${letters//[^a-z]/}"; seen=""
+for (( i = 0; i < ${#letters}; i++ )); do
+    ch="${letters:i:1}"
+    [[ "${seen}" == *"${ch}"* ]] && { echo "false"; exit 0; }
+    seen+="${ch}"
+done
+echo "true"

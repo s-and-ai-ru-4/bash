@@ -1,0 +1,27 @@
+{
+  "introduction": {
+    "authors": [
+      "chiraggarg64108-cell"
+    ]
+  },
+  "approaches": [
+    {
+      "uuid": "1a64d038-30cf-4163-9933-17bd1bf82131",
+      "slug": "lowercase-and-loop",
+      "title": "Lowercase and loop",
+      "blurb": "Normalize to lowercase letters and check for duplicates in a pure Bash loop.",
+      "authors": [
+        "chiraggarg64108-cell"
+      ]
+    },
+    {
+      "uuid": "b8892809-686c-4fba-aeb0-60a93f2f8824",
+      "slug": "external-tools",
+      "title": "External tools (tr, sort, uniq)",
+      "blurb": "Use a Unix pipeline with tr, sort, and uniq -d to detect duplicate letters.",
+      "authors": [
+        "chiraggarg64108-cell"
+      ]
+    }
+  ]
+}
