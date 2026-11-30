@@ -1,0 +1,59 @@
+=== BEFORE: missing problem-specifications ===
+Traceback (most recent call last):
+  File "/Users/anujbalwant/Desktop/bash/./bin/generate_tests", line 240, in <module>
+    main()
+    ~~~~^^
+  File "/Users/anujbalwant/Desktop/bash/./bin/generate_tests", line 208, in main
+    specs = problem_spec_dir()
+  File "/Users/anujbalwant/Desktop/bash/./bin/generate_tests", line 27, in problem_spec_dir
+    raise LookupError("Could not find problem specs")
+LookupError: Could not find problem specs
+EXIT_STATUS=1
+
+=== AFTER: missing problem-specifications (HOME pointed at empty folder) ===
+Error: Could not find problem-specifications at /var/folders/1d/y0smkrcx2gb9zjw6tlm1smvc0000gn/T/tmp.DuxuYzQ05v/.cache/exercism/configlet/problem-specifications
+Fetch them using configlet or git clone:
+  ./bin/configlet sync
+or:
+  git clone https://github.com/exercism/problem-specifications.git /var/folders/1d/y0smkrcx2gb9zjw6tlm1smvc0000gn/T/tmp.DuxuYzQ05v/.cache/exercism/configlet/problem-specifications
+EXIT_STATUS=1
+
+=== AFTER: with problem-specifications present (bob & several exercises) ===
+GENERATE_EXIT_STATUS=0
+
+=== ruff check on bin/generate_tests ===
+E501 Line too long (90 > 88)
+  --> bin/generate_tests:39:89
+   |
+
+=== git diff bin/generate_tests ===
+diff --git a/bin/generate_tests b/bin/generate_tests
+index 0122be3..24898ab 100755
+--- a/bin/generate_tests
++++ b/bin/generate_tests
+@@ -20,11 +20,20 @@ import jinja2
+ 
+ def problem_spec_dir() -> pathlib.Path:
+     """Detect and return the problem specs."""
+-    cache_dir = os.getenv("XDG_CACHE_HOME", os.getenv("HOME") + "/.cache")
++    default_cache = str(pathlib.Path.home() / ".cache")
++    cache_dir = os.getenv("XDG_CACHE_HOME") or default_cache
+     specs = pathlib.Path(cache_dir) / "exercism/configlet/problem-specifications"
+     if specs.exists():
+         return specs
+-    raise LookupError("Could not find problem specs")
++    print(
++        f"Error: Could not find problem-specifications at {specs}\n"
++        "Fetch them using configlet or git clone:\n"
++        "  ./bin/configlet sync\n"
++        "or:\n"
++        f"  git clone https://github.com/exercism/problem-specifications.git {specs}",
++        file=sys.stderr,
++    )
++    sys.exit(1)
+ 
+ 
+ def flatten_cases(cases: list[dict], included: list[str]) -> list[tuple[list[str], dict]]:
+
+=== ruff check on modified lines (20-36) ===
+0 ruff issues in modified lines (20-36)

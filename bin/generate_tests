@@ -20,11 +20,20 @@ import jinja2
 
 def problem_spec_dir() -> pathlib.Path:
     """Detect and return the problem specs."""
-    cache_dir = os.getenv("XDG_CACHE_HOME", os.getenv("HOME") + "/.cache")
+    default_cache = str(pathlib.Path.home() / ".cache")
+    cache_dir = os.getenv("XDG_CACHE_HOME") or default_cache
     specs = pathlib.Path(cache_dir) / "exercism/configlet/problem-specifications"
     if specs.exists():
         return specs
-    raise LookupError("Could not find problem specs")
+    print(
+        f"Error: Could not find problem-specifications at {specs}\n"
+        "Fetch them using configlet or git clone:\n"
+        "  ./bin/configlet sync\n"
+        "or:\n"
+        f"  git clone https://github.com/exercism/problem-specifications.git {specs}",
+        file=sys.stderr,
+    )
+    sys.exit(1)
 
 
 def flatten_cases(cases: list[dict], included: list[str]) -> list[tuple[list[str], dict]]:
