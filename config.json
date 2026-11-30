@@ -553,7 +553,10 @@
         "topics": [
           "arrays",
           "control_flow_conditionals",
-          "math"
+          "control_flow_loops",
+          "error_handling",
+          "math",
+          "text_formatting"
         ]
       },
       {

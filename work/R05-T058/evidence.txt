@@ -1,0 +1,29 @@
+=== configlet lint ===
+The lint command is under development.
+To check your track using the latest linting rules,
+please regularly update configlet and re-run this command.
+
+Basic linting finished successfully:
+- config.json exists and is valid JSON
+- config.json has these valid fields:
+    language, slug, active, blurb, version, status, online_editor, key_features, tags
+- Every concept has the required .md files
+- Every concept has a valid links.json file
+- Every concept has a valid .meta/config.json file
+- Every concept exercise has the required .md files
+- Every concept exercise has a valid .meta/config.json file
+- Every practice exercise has the required .md files
+- Every practice exercise has a valid .meta/config.json file
+- Every approach and article is valid
+- Required track docs are present
+- Required shared exercise docs are present
+=== jq & line count comparison ===
+=== Exact @test & line counts ===
+resistor-color (difficulty=2): tests=4, example_lines=22, topics=[]
+resistor-color-duo (difficulty=2): tests=10, example_lines=35, topics=["arrays","control_flow_conditionals"]
+resistor-color-trio (difficulty=3): tests=13, example_lines=51, topics=["arrays","control_flow_conditionals","math"]
+acronym (difficulty=3): tests=10, example_lines=18, topics=["input_validation","string_transformation","strings"]
+darts (difficulty=3): tests=17, example_lines=32, topics=["control_flow_conditionals","math"]
+nucleotide-count (difficulty=3): tests=5, example_lines=38, topics=["control_flow_loops","error_handling","string_comparison"]
+=== Any non-empty prerequisites or practices in config.json? ===
+0
