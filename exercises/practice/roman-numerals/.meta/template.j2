@@ -4,3 +4,9 @@
 {% for case in cases %}
 {{ macros.test_equal(case, solution, None, case.input.keys(), loop) }}
 {% endfor %}
+test_440_is_cdxl() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} 440
+    assert_success
+    assert_output "CDXL"
+}

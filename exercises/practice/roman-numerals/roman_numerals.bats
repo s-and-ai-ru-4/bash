@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-08T06:49:56+00:00
+# generated on 2026-12-01T03:35:24+00:00
 
 test_1_is_i() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -190,4 +190,11 @@ test_3999_is_mmmcmxcix() { # @test
     run bash roman_numerals.sh 3999
     assert_success
     assert_output "MMMCMXCIX"
+}
+
+test_440_is_cdxl() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash roman_numerals.sh 440
+    assert_success
+    assert_output "CDXL"
 }
