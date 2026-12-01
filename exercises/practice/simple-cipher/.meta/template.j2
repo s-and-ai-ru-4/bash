@@ -1,0 +1,115 @@
+{{ header }}
+# bash-specific test: Input validation, lower-casing
+
+# -- bats variables -- #
+declare output
+
+# Random key cipher"
+{% for case in cases %}{% if case.property == "key" %}
+test_can_generate_a_random_key() { # @test
+    #[[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} key
+    assert_success
+    key=$output
+    assert [ "{{ '${#key}' }}" -ge 100 ]     # at least 100 chars
+    [[ "$key" =~ ^[[:lower:]]+$ ]]   # only lowercase letters
+}
+{% endif %}{% endfor %}
+{%- for case in cases %}{% if "Random key cipher" in case.descriptions and case.property != "key" %}
+{%- if case.property == "encode" %}
+test_can_encode_random() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} key
+    assert_success
+    key=$output
+    plaintext="{{ case.input.plaintext }}"
+    run bash {{ solution }} -k "$key" encode "$plaintext"
+    assert_success
+    assert_equal "{{ '${#output}' }}" {{ case.input.plaintext | length }}
+    assert_output "${key:0:{{ case.input.plaintext | length }}}"
+}
+{%- elif case.input.ciphertext == "cipher.encode" %}
+test_is_reversible_random() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} key
+    assert_success
+    key=$output
+
+    plaintext="{{ case.input.plaintext }}"
+    run bash {{ solution }} -k "$key" encode "$plaintext"
+    assert_success
+    encoded=$output
+
+    run bash {{ solution }} -k "$key" decode "$encoded"
+    assert_success
+    assert_output "$plaintext"
+}
+{%- else %}
+test_can_decode_random() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} key
+    assert_success
+    key=$output
+    plaintext="{{ case.expected }}"
+    run bash {{ solution }} -k "$key" decode "${key:0:{{ case.expected | length }}}"
+    assert_success
+    assert_equal "{{ '${#output}' }}" {{ case.expected | length }}
+    assert_output "$plaintext"
+}
+{%- endif %}
+{% endif %}{% endfor %}
+# Substitution cipher
+{% for case in cases %}{% if "Substitution cipher" in case.descriptions %}
+test_{{ case.description.split(".")[0] | lower | replace(" ", "_") }}() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    key={{ case.input.key }}
+    txt={{ case.input.plaintext or case.input.ciphertext }}
+{%- if case.input.ciphertext == "cipher.encode" %}
+    exp={{ case.expected }}
+    run bash {{ solution }} -k "$key" encode "$txt"
+    assert_success
+    encoded=$output
+    run bash {{ solution }} -k "$key" decode "$encoded"
+    assert_success
+    assert_output "$exp"
+{%- elif case.expected == case.input.key %}
+    run bash {{ solution }} -k "$key" {{ case.property }} "$txt"
+    assert_success
+    assert_output "$key"
+{%- else %}
+    exp={{ case.expected }}
+    run bash {{ solution }} -k "$key" {{ case.property }} "$txt"
+    assert_success
+    assert_output "$exp"
+{%- endif %}
+}
+{% endif %}{% endfor %}
+test_plaintext_is_lowercased() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} -k b encode FOOBAR
+    assert_success
+    assert_output "gppcbs"
+}
+
+test_ciphertext_is_lowercased() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} -k b decode GPPCBS
+    assert_success
+    assert_output "foobar"
+}
+
+# errors
+
+test_key_must_be_lowercase() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} -k ABC encode foo
+    assert_failure
+    assert_output --partial "invalid key"
+}
+
+test_key_must_be_letters() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} -k 123 encode foo
+    assert_failure
+    assert_output --partial "invalid key"
+}

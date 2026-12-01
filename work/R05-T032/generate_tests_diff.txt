@@ -1,0 +1,14 @@
+diff --git a/exercises/practice/simple-cipher/simple_cipher.bats b/exercises/practice/simple-cipher/simple_cipher.bats
+index 9d7c4ac..55e8750 100644
+--- a/exercises/practice/simple-cipher/simple_cipher.bats
++++ b/exercises/practice/simple-cipher/simple_cipher.bats
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env bats
+ load bats-extra
+ 
+-# local version: 2.0.0.1
++# generated on 2026-12-01T03:46:05+00:00
+ # bash-specific test: Input validation, lower-casing
+ 
+ # -- bats variables -- #
+?? work/

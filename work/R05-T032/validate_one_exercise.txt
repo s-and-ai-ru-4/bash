@@ -1,0 +1,18 @@
+Processing simple-cipher
+1..16
+ok 1 test_can_generate_a_random_key
+ok 2 test_can_encode_random
+ok 3 test_can_decode_random
+ok 4 test_is_reversible_random
+ok 5 test_can_encode
+ok 6 test_can_decode
+ok 7 test_is_reversible
+ok 8 test_can_double_shift_encode
+ok 9 test_can_wrap_on_encode
+ok 10 test_can_wrap_on_decode
+ok 11 test_can_encode_messages_longer_than_the_key
+ok 12 test_can_decode_messages_longer_than_the_key
+ok 13 test_plaintext_is_lowercased
+ok 14 test_ciphertext_is_lowercased
+ok 15 test_key_must_be_lowercase
+ok 16 test_key_must_be_letters

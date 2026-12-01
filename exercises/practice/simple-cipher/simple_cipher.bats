@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# local version: 2.0.0.1
+# generated on 2026-12-01T03:46:05+00:00
 # bash-specific test: Input validation, lower-casing
 
 # -- bats variables -- #
