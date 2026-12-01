@@ -7,3 +7,12 @@
     assert_output "{{ case.expected }}"
 }
 {% endfor %}
+
+# Track-specific test
+
+test_four_of_a_kind_smaller_die_is_not_a_full_house() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} "full house" 1 1 1 1 4
+    assert_success
+    assert_output "0"
+}

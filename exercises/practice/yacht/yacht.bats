@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-08T06:49:56+00:00
+# generated on 2026-12-01T03:56:31+00:00
 
 test_yacht() { # @test
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -204,4 +204,14 @@ test_yacht_as_choice() { # @test
     run bash yacht.sh "choice" 2 2 2 2 2
     assert_success
     assert_output "10"
+}
+
+
+# Track-specific test
+
+test_four_of_a_kind_smaller_die_is_not_a_full_house() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash yacht.sh "full house" 1 1 1 1 4
+    assert_success
+    assert_output "0"
 }

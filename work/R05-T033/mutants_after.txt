@@ -1,0 +1,10 @@
+KILLED:   m01_full_house_accepts_four_of_a_kind.sh (not ok 30 test_four_of_a_kind_smaller_die_is_not_a_full_house)
+KILLED:   m02_four_of_a_kind_accepts_full_house.sh (not ok 19 test_full_house_is_not_four_of_a_kind)
+KILLED:   m03_yacht_as_choice_returns_50.sh (not ok 29 test_yacht_as_choice)
+SURVIVED: m04_yacht_as_choice_hardcodes_10.sh
+SURVIVED: m05_four_of_a_kind_uses_max_die.sh
+SURVIVED: m06_yacht_accepts_two_distinct_values.sh
+SURVIVED: m07_twos_ignores_count.sh
+SURVIVED: m08_choice_skips_1_and_4.sh
+---
+Summary: total=8 killed=3 survived=5
