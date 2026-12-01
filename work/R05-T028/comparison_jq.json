@@ -1,0 +1,44 @@
+{
+  "slug": "leap",
+  "difficulty": 2,
+  "practices": [],
+  "prerequisites": [],
+  "topics": [
+    "boolean_logic",
+    "control_flow_conditionals",
+    "input_validation"
+  ]
+}
+{
+  "slug": "line-up",
+  "difficulty": 2,
+  "practices": [],
+  "prerequisites": [],
+  "topics": [
+    "control_flow_conditionals",
+    "pattern_matching",
+    "strings",
+    "text_formatting"
+  ]
+}
+{
+  "slug": "pangram",
+  "difficulty": 2,
+  "practices": [],
+  "prerequisites": [],
+  "topics": [
+    "string_transformation",
+    "strings"
+  ]
+}
+{
+  "slug": "raindrops",
+  "difficulty": 2,
+  "practices": [],
+  "prerequisites": [],
+  "topics": [
+    "control_flow_conditionals",
+    "input_validation",
+    "strings"
+  ]
+}

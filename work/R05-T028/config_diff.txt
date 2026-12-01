@@ -1,0 +1,19 @@
+diff --git a/config.json b/config.json
+index 84af5f2..5437e7f 100644
+--- a/config.json
++++ b/config.json
+@@ -200,7 +200,13 @@
+         "uuid": "72318e58-23d7-4b82-a4ee-dbbee4c4f000",
+         "practices": [],
+         "prerequisites": [],
+-        "difficulty": 2
++        "difficulty": 2,
++        "topics": [
++          "control_flow_conditionals",
++          "pattern_matching",
++          "strings",
++          "text_formatting"
++        ]
+       },
+       {
+         "slug": "pangram",

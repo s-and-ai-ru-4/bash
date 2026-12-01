@@ -1,0 +1,158 @@
+{
+  "slug": "allergies",
+  "difficulty": 2,
+  "topics": [
+    "arrays",
+    "bitwise_operations"
+  ]
+}
+{
+  "slug": "armstrong-numbers",
+  "difficulty": 2,
+  "topics": [
+    "integers",
+    "math"
+  ]
+}
+{
+  "slug": "difference-of-squares",
+  "difficulty": 2,
+  "topics": [
+    "control_flow_conditionals",
+    "control_flow_loops",
+    "math"
+  ]
+}
+{
+  "slug": "error-handling",
+  "difficulty": 2,
+  "topics": [
+    "error_handling",
+    "input_validation",
+    "strings"
+  ]
+}
+{
+  "slug": "grains",
+  "difficulty": 2,
+  "topics": [
+    "control_flow_conditionals",
+    "input_validation",
+    "integers",
+    "math"
+  ]
+}
+{
+  "slug": "hamming",
+  "difficulty": 2,
+  "topics": [
+    "control_flow_loops",
+    "string_comparison"
+  ]
+}
+{
+  "slug": "house",
+  "difficulty": 2,
+  "topics": [
+    "arrays",
+    "control_flow_conditionals"
+  ]
+}
+{
+  "slug": "largest-series-product",
+  "difficulty": 2,
+  "topics": [
+    "control_flow_loops",
+    "math"
+  ]
+}
+{
+  "slug": "leap",
+  "difficulty": 2,
+  "topics": [
+    "boolean_logic",
+    "control_flow_conditionals",
+    "input_validation"
+  ]
+}
+{
+  "slug": "line-up",
+  "difficulty": 2,
+  "topics": [
+    "control_flow_conditionals",
+    "pattern_matching",
+    "strings",
+    "text_formatting"
+  ]
+}
+{
+  "slug": "pangram",
+  "difficulty": 2,
+  "topics": [
+    "string_transformation",
+    "strings"
+  ]
+}
+{
+  "slug": "raindrops",
+  "difficulty": 2,
+  "topics": [
+    "control_flow_conditionals",
+    "input_validation",
+    "strings"
+  ]
+}
+{
+  "slug": "resistor-color",
+  "difficulty": 2,
+  "topics": []
+}
+{
+  "slug": "resistor-color-duo",
+  "difficulty": 2,
+  "topics": [
+    "arrays",
+    "control_flow_conditionals"
+  ]
+}
+{
+  "slug": "rna-transcription",
+  "difficulty": 2,
+  "topics": [
+    "associative_arrays",
+    "control_flow_loops",
+    "error_handling"
+  ]
+}
+{
+  "slug": "scrabble-score",
+  "difficulty": 2,
+  "topics": [
+    "games",
+    "integers"
+  ]
+}
+{
+  "slug": "secret-handshake",
+  "difficulty": 2,
+  "topics": [
+    "bitwise_operations"
+  ]
+}
+{
+  "slug": "series",
+  "difficulty": 2,
+  "topics": [
+    "loops",
+    "strings"
+  ]
+}
+{
+  "slug": "sublist",
+  "difficulty": 2,
+  "topics": [
+    "equality",
+    "strings",
+    "transforming"
+  ]
+}
