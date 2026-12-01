@@ -1,0 +1,34 @@
+Processing beer-song
+
+In .meta/example.sh line 26:
+    local b=$(bottles $n)
+          ^-- SC2155 (warning): Declare and assign separately to avoid masking return values.
+                      ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+    local b=$(bottles "$n")
+
+
+In .meta/example.sh line 30:
+    printf "%s, %s %s.\n" "$(action $n)" "$b" "$w"
+                                    ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+    printf "%s, %s %s.\n" "$(action "$n")" "$b" "$w"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...
+  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
+Warning: ShellCheck reported issues in .meta/example.sh (non-fatal)
+1..11
+ok 1 first_generic_verse
+ok 2 3rd_last_generic_verse
+ok 3 2nd_last_generic_verse
+ok 4 penultimate_verse
+ok 5 verse_with_zero_bottles
+ok 6 first_two_verses
+ok 7 last_three_verses
+ok 8 all_verses
+ok 9 no_arguments
+ok 10 too_many_arguments
+ok 11 wrong_order_arguments

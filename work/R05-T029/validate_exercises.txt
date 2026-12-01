@@ -1,0 +1,113 @@
+Processing shopping
+ShellCheck: .meta/exemplar.sh passed
+1..4
+ok 1 test_print_shopping_list_name
+ok 2 test_read_shopping_list_name_from_file
+ok 3 test_count_shopping_list_lines
+ok 4 test_print_buttermilk_substitution
+
+Processing acronym
+ShellCheck: .meta/example.sh passed
+1..10
+ok 1 test_basic
+ok 2 test_lowercase_words
+ok 3 test_punctuation
+ok 4 test_all_caps_word
+ok 5 test_punctuation_without_whitespace
+ok 6 test_very_long_abbreviation
+ok 7 test_consecutive_delimiters
+ok 8 test_apostrophes
+ok 9 test_underscore_emphasis
+ok 10 test_contains_shell_globbing_character
+
+Processing affine-cipher
+ShellCheck: .meta/example.sh passed
+1..16
+not ok 1 test_encode_encode_yes
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 9)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+not ok 2 test_encode_encode_no
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 16)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+not ok 3 test_encode_encode_omg
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 23)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+not ok 4 test_encode_encode_o_m_g
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 30)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+not ok 5 test_encode_encode_mindblowingly
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 37)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+not ok 6 test_encode_encode_numbers
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 44)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+not ok 7 test_encode_encode_deep_thought
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 51)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+not ok 8 test_encode_encode_all_the_letters
+# (from function `assert_success' in file bats-extra.bash, line 414,
+#  in test file affine_cipher.bats, line 58)
+#   `assert_success' failed
+#
+# -- command failed --
+# status : 1
+# output : usage: paste [-s] [-d delimiters] file ...
+# --
+#
+ok 9 test_encode_encode_with_a_not_coprime_to_m
+ok 10 test_decode_decode_exercism
+ok 11 test_decode_decode_a_sentence
+ok 12 test_decode_decode_numbers
+ok 13 test_decode_decode_all_the_letters
+ok 14 test_decode_decode_with_no_spaces_in_input
+ok 15 test_decode_decode_with_too_many_spaces
+ok 16 test_decode_decode_with_a_not_coprime_to_m

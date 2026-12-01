@@ -1,0 +1,5 @@
+ M bin/validate_one_exercise
+ M exercises/practice/bowling/bowling.bats
+ M exercises/practice/line-up/line_up.bats
+ M exercises/practice/swift-scheduling/swift_scheduling.bats
+?? work/

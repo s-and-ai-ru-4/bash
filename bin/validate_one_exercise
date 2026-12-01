@@ -67,6 +67,17 @@ fi
 
 echo "Processing ${exercise}"
 
+# Optional ShellCheck on the example/exemplar solution; warnings do not fail validation.
+if command -v shellcheck >/dev/null 2>&1; then
+    if shellcheck "${solution}"; then
+        echo "ShellCheck: ${solution} passed"
+    else
+        echo "Warning: ShellCheck reported issues in ${solution} (non-fatal)" >&2
+    fi
+else
+    echo "Skipping ShellCheck: shellcheck is not installed" >&2
+fi
+
 cleanup() {
     rm -rf "$dir"
 }
