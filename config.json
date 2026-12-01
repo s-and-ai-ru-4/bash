@@ -544,6 +544,20 @@
         ]
       },
       {
+        "slug": "resistor-color-tolerance",
+        "name": "Resistor Color Tolerance",
+        "uuid": "64ea289c-8cbd-4627-89f5-d2170665ed76",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "arrays",
+          "associative_arrays",
+          "control_flow_conditionals",
+          "text_formatting"
+        ]
+      },
+      {
         "slug": "resistor-color-trio",
         "name": "Resistor Color Trio",
         "uuid": "bf042009-74cb-4280-aeb2-a567532d35a1",

@@ -1,0 +1,18 @@
+Processing resistor-color-tolerance
+1..16
+ok 1 test_orange_orange_black_and_red
+ok 2 test_blue_grey_brown_and_violet
+ok 3 test_red_black_red_and_green
+ok 4 test_green_brown_orange_and_grey
+ok 5 test_only_one_band
+ok 6 test_orange_orange_yellow_black_and_brown
+ok 7 test_red_green_yellow_yellow_and_brown
+ok 8 test_blue_grey_white_brown_and_brown
+ok 9 test_violet_orange_red_and_grey
+ok 10 test_brown_red_orange_green_and_blue
+ok 11 test_brown_black_brown_yellow_and_violet
+ok 12 test_brown_black_red_and_red
+ok 13 test_invalid_color
+ok 14 test_invalid_tolerance_color
+ok 15 test_invalid_band_count
+ok 16 test_invalid_one_band_non_black

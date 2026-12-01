@@ -1,0 +1,41 @@
+{{ header }}
+{% for case in cases %}
+{{ case.test_function_start }}
+    {% if loop.first %}# {% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} "{{ case.given | join('" "') }}"
+    assert_success
+{%- if case.expected.tolerance %}
+    assert_output "{{ case.expected.value }} {{ case.expected.unit }} {{ case.expected.tolerance }}"
+{%- else %}
+    assert_output "{{ case.expected.value }} {{ case.expected.unit }}"
+{%- endif %}
+}
+{% endfor %}
+
+test_invalid_color() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} "foo" "orange" "black" "red"
+    assert_failure
+    assert_output
+}
+
+test_invalid_tolerance_color() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} "orange" "orange" "black" "black"
+    assert_failure
+    assert_output
+}
+
+test_invalid_band_count() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} "orange" "orange"
+    assert_failure
+    assert_output
+}
+
+test_invalid_one_band_non_black() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    run bash {{ solution }} "brown"
+    assert_failure
+    assert_output
+}
